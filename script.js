@@ -668,7 +668,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "nikkah-invitation-26-dec-2026.ics";
+    a.download = "wedding-invitation-26-dec-2026.ics";
     document.body.appendChild(a);
     a.click();
     a.remove();

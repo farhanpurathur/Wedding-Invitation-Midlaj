@@ -11,7 +11,7 @@ window.WEDDING_CONFIG = {
   // 1. Browser Tab & WhatsApp Share Metadata
   meta: {
     pageTitle: "Wedding Invitation | Aswlahi Muhammed Midlaj Hudawi & Mufeeda Mahdiyya",
-    ogTitle: "Nikkah Invitation — Aswlahi Muhammed Midlaj Hudawi & Mufeeda Mahdiyya",
+    ogTitle: "Wedding Invitation — Aswlahi Muhammed Midlaj Hudawi & Mufeeda Mahdiyya",
     ogDescription:
       "With the blessings of Allah, join us on Saturday, 26 December 2026 at 12:00 PM at VP Auditorium.",
   },
@@ -28,7 +28,7 @@ window.WEDDING_CONFIG = {
 
   // 3. Date, Time & Countdown Target (ISO 8601 with timezone +05:30 IST)
   event: {
-    ceremonyTitle: "Nikkah Ceremony",
+    ceremonyTitle: "Wedding Ceremony",
     dateDisplay: "26 December 2026",
     dateNumeric: "26 / 12 / 2026",
     dayOfWeek: "Saturday",
@@ -37,9 +37,9 @@ window.WEDDING_CONFIG = {
     // Used by the live countdown timer and Add-to-Calendar (.ics) generator:
     isoStart: "2026-12-26T12:00:00+05:30",
     isoEnd: "2026-12-26T15:00:00+05:30",
-    calendarTitle: "Nikkah of Aswlahi Muhammed Midlaj Hudawi & Mufeeda Mahdiyya",
+    calendarTitle: "Wedding of Aswlahi Muhammed Midlaj Hudawi & Mufeeda Mahdiyya",
     calendarDescription:
-      "With the blessings of Allah, we warmly invite you to celebrate our Nikkah ceremony at VP Auditorium.",
+      "With the blessings of Allah, we warmly invite you to celebrate our wedding ceremony at VP Auditorium.",
   },
 
   // 4. Venue & Google Maps Link
@@ -55,7 +55,7 @@ window.WEDDING_CONFIG = {
   cover: {
     bismillahArabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
     topLabel: "You Are Warmly Invited",
-    subtitle: "The Nikkah Celebration Of",
+    subtitle: "The Wedding Celebration Of",
     tapButtonText: "Tap to Open",
     tapHint: "Sound will gently begin when opened",
   },
@@ -154,6 +154,6 @@ window.WEDDING_CONFIG = {
     scriptHeading: "With Love & Duas",
     heading: "We Can’t Wait to Celebrate With You",
     whatsappShareIntro:
-      "Assalamu Alaikum! You are warmly invited to the Nikkah of Aswlahi Muhammed Midlaj Hudawi & Mufeeda Mahdiyya on Saturday, 26 December 2026 at 12:00 PM at VP Auditorium.",
+      "Assalamu Alaikum! You are warmly invited to the wedding of Aswlahi Muhammed Midlaj Hudawi & Mufeeda Mahdiyya on Saturday, 26 December 2026 at 12:00 PM at VP Auditorium.",
   },
 };

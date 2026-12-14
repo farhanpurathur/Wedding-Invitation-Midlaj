@@ -1,6 +1,6 @@
 # Digital Wedding Invitation — Aswlahi Muhammed Midlaj Hudawi & Mufeeda Mahdiyya
 
-A mobile-first, cinematic digital wedding invitation inspired by royal burgundy velvet, antique gold filigree, and timeless Nikkah elegance.
+A mobile-first, cinematic digital wedding invitation inspired by royal burgundy velvet, antique gold filigree, and timeless elegance.
 
 ## Project Structure
 
