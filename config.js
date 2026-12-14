@@ -63,7 +63,7 @@ window.WEDDING_CONFIG = {
   hero: {
     bismillahArabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
     preHeading: "With the blessings of Allah, we joyfully invite you to celebrate",
-    postHeading: "As they begin their forever journey together",
+    postHeading: "As we begin our forever journey together",
     scrollLabel: "Scroll",
   },
 
