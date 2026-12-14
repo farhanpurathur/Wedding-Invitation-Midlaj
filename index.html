@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3c0816" />
+  <title>Wedding Invitation | Aswlahi Muhammed Midlaj Hudawi &amp; Mufeeda Mahdiyya</title>
+
+  <!-- WhatsApp & Social Sharing Preview (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nikkah Invitation — Aswlahi Muhammed Midlaj Hudawi &amp; Mufeeda Mahdiyya" />
+  <meta property="og:description" content="With the blessings of Allah, join us on Saturday, 26 December 2026 at 12:00 PM at VP Auditorium." />
+  <meta property="og:image" content="assets/images/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Nikkah Invitation" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nikkah Invitation — Aswlahi Muhammed Midlaj Hudawi &amp; Mufeeda Mahdiyya" />
+  <meta name="twitter:description" content="Saturday, 26 December 2026 • 12:00 PM • VP Auditorium" />
+  <meta name="twitter:image" content="assets/images/og-preview.jpg" />
+
+  <!-- Preload Key Visual Assets for Fast Opening -->
+  <link rel="preload" as="image" href="assets/images/curtain-cover.jpg" />
+  <link rel="preload" as="image" href="assets/images/palace-arch.jpg" />
+  <link rel="preload" as="image" href="assets/images/couple-main.jpg" />
+
+  <!-- Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Ovo&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="cover-locked">
+  <!-- Ambient Desktop Backdrop Glow -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <!-- Particle & Petal Celebration Canvas (fixed overlay for sparkle + reveal petals) -->
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Music Control -->
+  <button id="audioToggle" class="audio-fab is-hidden" type="button" aria-label="Toggle background music" aria-pressed="false">
+    <span class="audio-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </span>
+    <span class="audio-label" id="audioLabel">Sound</span>
+  </button>
+
+  <!-- Hidden Background Audio -->
+  <audio id="bgMusic" loop preload="auto" playsinline></audio>
+
+  <!-- =========================================================
+       OPENING CURTAIN INVITATION COVER (Tap to Open)
+       ========================================================= -->
+  <div id="coverOverlay" class="cover-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+    <div class="cover-stage">
+      <!-- Parting Velvet Curtains -->
+      <div class="curtain-panel curtain-left" id="curtainLeft" aria-hidden="true">
+        <div class="curtain-edge-gold"></div>
+      </div>
+      <div class="curtain-panel curtain-right" id="curtainRight" aria-hidden="true">
+        <div class="curtain-edge-gold"></div>
+      </div>
+
+      <!-- Ambient Cover Vignette & Shimmer Dust -->
+      <div class="cover-vignette" aria-hidden="true"></div>
+
+      <!-- Center Cover Invitation Crest & Tap CTA -->
+      <div class="cover-content" id="coverContent">
+        <p class="arabic-bismillah cover-bismillah" id="coverBismillah" dir="rtl" lang="ar"></p>
+        <p class="cover-eyebrow" id="coverTopLabel"></p>
+
+        <div class="cover-crest">
+          <div class="crest-ring">
+            <span class="crest-monogram gold-shine-text" id="coverMonogram"></span>
+          </div>
+        </div>
+
+        <p class="cover-subtitle" id="coverSubtitle"></p>
+        <h1 class="cover-names gold-shine-text">
+          <span id="coverGroom"></span>
+          <span class="cover-amp">&amp;</span>
+          <span id="coverBride"></span>
+        </h1>
+
+        <button id="openInviteBtn" class="open-btn" type="button">
+          <span class="open-btn-glow" aria-hidden="true"></span>
+          <span class="open-btn-ring" aria-hidden="true"></span>
+          <span class="open-btn-text" id="openBtnText">Tap to Open</span>
+        </button>
+
+        <p class="cover-hint" id="coverHint"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN MOBILE-FIRST INVITATION SHELL
+       ========================================================= -->
+  <main class="invite-shell" id="inviteShell">
+
+    <!-- 1. HERO PALACE ARCHWAY & COUPLE NAME SECTION -->
+    <section class="hero-section" id="heroSection">
+      <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="chandelier-glow" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-top-ornament reveal-up">
+          <p class="arabic-bismillah hero-bismillah" id="heroBismillah" dir="rtl" lang="ar"></p>
+          <p class="hero-pre" id="heroPreHeading"></p>
+        </div>
+
+        <div class="hero-names-block reveal-up delay-1">
+          <div class="gold-hairline"></div>
+          <h2 class="hero-name hero-groom gold-shine-text" id="heroGroom"></h2>
+          <div class="hero-amp-wrap">
+            <span class="hero-line"></span>
+            <span class="hero-amp" aria-hidden="true">&amp;</span>
+            <span class="hero-line"></span>
+          </div>
+          <h2 class="hero-name hero-bride gold-shine-text" id="heroBride"></h2>
+          <div class="gold-hairline"></div>
+          <p class="hero-post" id="heroPostHeading"></p>
+        </div>
+
+        <div class="hero-meta-pill reveal-up delay-2">
+          <span id="heroDatePill"></span>
+          <span class="pill-dot">•</span>
+          <span id="heroTimePill"></span>
+          <span class="pill-dot">•</span>
+          <span id="heroVenuePill"></span>
+        </div>
+
+        <a href="#messageSection" class="scroll-indicator" id="scrollIndicator" aria-label="Scroll down to invitation details">
+          <span class="scroll-label" id="scrollLabel">SCROLL</span>
+          <span class="scroll-stem" aria-hidden="true">
+            <span class="scroll-spark"></span>
+          </span>
+          <svg class="scroll-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Scalloped Floral Transition to Ivory -->
+    <div class="arch-divider arch-to-ivory" aria-hidden="true">
+      <svg viewBox="0 0 460 56" preserveAspectRatio="none">
+        <path d="M0,56 L0,24 Q115,0 230,24 Q345,48 460,24 L460,56 Z" fill="#F9F2E7"></path>
+        <path d="M0,24 Q115,0 230,24 Q345,48 460,24" fill="none" stroke="#D4AF37" stroke-width="1.4" opacity="0.7"></path>
+      </svg>
+    </div>
+
+    <!-- 2. EMOTIONAL INVITATION MESSAGE + SINGLE ISLAMIC QUOTE -->
+    <section class="ivory-section message-section" id="messageSection">
+      <div class="section-container">
+        <div class="ornament-divider reveal-up" aria-hidden="true">
+          <span>✦</span>
+        </div>
+
+        <p class="script-title reveal-up" id="msgScriptHeading"></p>
+        <h3 class="editorial-heading reveal-up delay-1" id="msgTitle"></h3>
+
+        <div class="message-body reveal-up delay-2" id="msgParagraphs"></div>
+
+        <!-- Single Dedicated Islamic Quote Card -->
+        <blockquote class="islamic-quote-card reveal-up delay-3" id="islamicQuoteCard">
+          <div class="quote-corner tl" aria-hidden="true"></div>
+          <div class="quote-corner tr" aria-hidden="true"></div>
+          <div class="quote-corner bl" aria-hidden="true"></div>
+          <div class="quote-corner br" aria-hidden="true"></div>
+
+          <p class="quote-arabic" id="quoteArabic" dir="rtl" lang="ar"></p>
+          <div class="quote-sep" aria-hidden="true"><span>❖</span></div>
+          <p class="quote-translation" id="quoteTranslation"></p>
+          <cite class="quote-ref" id="quoteRef"></cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 3. COUPLE PORTRAIT SPOTLIGHT SECTION -->
+    <section class="ivory-section couple-photo-section" id="couplePhotoSection">
+      <div class="section-container">
+        <p class="eyebrow-dark reveal-up" id="coupleTagline"></p>
+
+        <div class="arched-portrait-frame reveal-scale">
+          <div class="arched-portrait-inner">
+            <img id="coupleMainImg" src="assets/images/couple-main.jpg" alt="Couple Portrait" loading="eager" />
+            <div class="portrait-shimmer" aria-hidden="true"></div>
+          </div>
+          <div class="portrait-badge">
+            <span id="portraitBadgeNames"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transition from Ivory to Royal Burgundy -->
+    <div class="arch-divider arch-to-burgundy" aria-hidden="true">
+      <svg viewBox="0 0 460 56" preserveAspectRatio="none">
+        <path d="M0,56 L0,22 Q115,48 230,22 Q345,-2 460,22 L460,56 Z" fill="#430918"></path>
+        <path d="M0,22 Q115,48 230,22 Q345,-2 460,22" fill="none" stroke="#D4AF37" stroke-width="1.4" opacity="0.75"></path>
+      </svg>
+    </div>
+
+    <!-- 4. SCRATCH-TO-REVEAL DATE SECTION (+ Petal Burst) -->
+    <section class="burgundy-section scratch-section" id="scratchSection">
+      <div class="section-container">
+        <p class="eyebrow-gold reveal-up" id="scratchEyebrow"></p>
+        <h3 class="script-gold-heading reveal-up delay-1" id="scratchHeading"></h3>
+
+        <div class="scratch-arch-card reveal-scale delay-2" id="scratchCardWrap">
+          <!-- Ornate Corner Filigree -->
+          <div class="card-border-gold" aria-hidden="true"></div>
+
+          <!-- Revealed Content Underneath Foil -->
+          <div class="scratch-reveal-content" id="scratchRevealContent">
+            <p class="reveal-banner" id="scratchRevealBanner"></p>
+            <div class="reveal-date-big gold-shine-text" id="scratchDateBig"></div>
+            <p class="reveal-day-time" id="scratchDayTime"></p>
+            <p class="reveal-venue" id="scratchVenue"></p>
+            <div class="reveal-flower-badge" id="revealCelebrationTag" aria-live="polite">
+              <span>✿</span> Blessed Date Revealed <span>✿</span>
+            </div>
+          </div>
+
+          <!-- Interactive Metallic Gold Foil Canvas -->
+          <canvas id="scratchCanvas" class="scratch-canvas" aria-label="Scratch off the golden foil to reveal the wedding date"></canvas>
+        </div>
+
+        <div class="scratch-controls reveal-up delay-3">
+          <p class="scratch-status" id="scratchStatusText">Swipe across the gold foil above</p>
+          <button type="button" class="ghost-gold-btn" id="tapRevealBtn">Tap to Reveal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LIVE WEDDING COUNTDOWN TIMER -->
+    <section class="burgundy-section countdown-section" id="countdownSection">
+      <div class="section-container">
+        <p class="eyebrow-gold reveal-up" id="countdownEyebrow"></p>
+        <h3 class="script-gold-heading reveal-up delay-1" id="countdownHeading"></h3>
+
+        <div class="countdown-grid reveal-up delay-2" id="countdownGrid" role="timer" aria-live="off">
+          <div class="cd-tile">
+            <span class="cd-num gold-shine-text" id="cdDays">00</span>
+            <span class="cd-unit">Days</span>
+          </div>
+          <div class="cd-tile">
+            <span class="cd-num gold-shine-text" id="cdHours">00</span>
+            <span class="cd-unit">Hours</span>
+          </div>
+          <div class="cd-tile">
+            <span class="cd-num gold-shine-text" id="cdMinutes">00</span>
+            <span class="cd-unit">Minutes</span>
+          </div>
+          <div class="cd-tile">
+            <span class="cd-num gold-shine-text" id="cdSeconds">00</span>
+            <span class="cd-unit">Seconds</span>
+          </div>
+        </div>
+        <p class="countdown-done-msg is-hidden" id="countdownDoneMsg"></p>
+      </div>
+    </section>
+
+    <!-- Transition to Ivory -->
+    <div class="arch-divider arch-to-ivory" aria-hidden="true">
+      <svg viewBox="0 0 460 56" preserveAspectRatio="none">
+        <path d="M0,56 L0,24 Q115,0 230,24 Q345,48 460,24 L460,56 Z" fill="#F9F2E7"></path>
+        <path d="M0,24 Q115,0 230,24 Q345,48 460,24" fill="none" stroke="#D4AF37" stroke-width="1.4" opacity="0.7"></path>
+      </svg>
+    </div>
+
+    <!-- 6. CEREMONY DETAILS CARD -->
+    <section class="ivory-section details-section" id="detailsSection">
+      <div class="section-container">
+        <p class="eyebrow-dark reveal-up">The Celebration</p>
+        <h3 class="script-title reveal-up delay-1" id="ceremonyHeading"></h3>
+
+        <div class="ceremony-card reveal-scale delay-2">
+          <div class="ceremony-top-band">
+            <span class="ceremony-time-badge" id="ceremonyTimeBadge"></span>
+          </div>
+
+          <h4 class="ceremony-title" id="ceremonyTitle"></h4>
+          <p class="ceremony-date" id="ceremonyDateFull"></p>
+          <div class="ceremony-rule" aria-hidden="true"></div>
+          <p class="ceremony-venue-name" id="ceremonyVenueName"></p>
+
+          <div class="ceremony-actions">
+            <a id="ceremonyMapBtn" class="btn-burgundy-outline" href="#" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/>
+                <circle cx="12" cy="11" r="2.2"/>
+              </svg>
+              <span>Get Directions</span>
+            </a>
+            <button type="button" id="addCalendarBtn" class="btn-burgundy-outline">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              <span>Add to Calendar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALLERY SECTION -->
+    <section class="ivory-section gallery-section" id="gallerySection">
+      <div class="section-container">
+        <p class="eyebrow-dark reveal-up" id="galleryEyebrow"></p>
+        <h3 class="script-title reveal-up delay-1" id="galleryHeading"></h3>
+        <p class="gallery-sub reveal-up delay-1" id="gallerySubtitle"></p>
+
+        <div class="gallery-grid reveal-up delay-2" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Transition to Burgundy -->
+    <div class="arch-divider arch-to-burgundy" aria-hidden="true">
+      <svg viewBox="0 0 460 56" preserveAspectRatio="none">
+        <path d="M0,56 L0,22 Q115,48 230,22 Q345,-2 460,22 L460,56 Z" fill="#430918"></path>
+        <path d="M0,22 Q115,48 230,22 Q345,-2 460,22" fill="none" stroke="#D4AF37" stroke-width="1.4" opacity="0.75"></path>
+      </svg>
+    </div>
+
+    <!-- 8. VENUE & LOCATION SECTION + MAP BUTTON -->
+    <section class="burgundy-section venue-section" id="venueSection">
+      <div class="section-container">
+        <p class="eyebrow-gold reveal-up" id="venueSubtitle"></p>
+        <div class="venue-arch-card reveal-scale delay-1">
+          <div class="venue-pin-crest" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 21s-6.5-5.8-6.5-10.5a6.5 6.5 0 1113 0C18.5 15.2 12 21 12 21z"/>
+              <circle cx="12" cy="10.5" r="2.3"/>
+            </svg>
+          </div>
+          <h3 class="venue-title gold-shine-text" id="venueTitle"></h3>
+          <p class="venue-datetime" id="venueDatetime"></p>
+          <p class="venue-note" id="venueNote"></p>
+
+          <a id="venueMapBtn" class="gold-cta-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span class="gold-cta-shine" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/>
+              <line x1="9" y1="3" x2="9" y2="18"/>
+              <line x1="15" y1="6" x2="15" y2="21"/>
+            </svg>
+            <span id="venueMapBtnText">View on Google Maps</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transition to Ivory Closing -->
+    <div class="arch-divider arch-to-ivory" aria-hidden="true">
+      <svg viewBox="0 0 460 56" preserveAspectRatio="none">
+        <path d="M0,56 L0,24 Q115,0 230,24 Q345,48 460,24 L460,56 Z" fill="#F9F2E7"></path>
+        <path d="M0,24 Q115,0 230,24 Q345,48 460,24" fill="none" stroke="#D4AF37" stroke-width="1.4" opacity="0.7"></path>
+      </svg>
+    </div>
+
+    <!-- 9. CLOSING BLESSING & WHATSAPP SHARE FOOTER -->
+    <footer class="ivory-section closing-section" id="closingSection">
+      <div class="section-container">
+        <p class="script-title reveal-up" id="closingScript"></p>
+        <h3 class="closing-heading reveal-up delay-1" id="closingHeading"></h3>
+
+        <div class="closing-couple reveal-up delay-2">
+          <p class="closing-name" id="closingGroom"></p>
+          <span class="closing-amp">&amp;</span>
+          <p class="closing-name" id="closingBride"></p>
+        </div>
+
+        <p class="closing-meta reveal-up delay-2" id="closingMeta"></p>
+
+        <div class="closing-actions reveal-up delay-3">
+          <a id="whatsappShareBtn" class="share-pill-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Share invitation on WhatsApp">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2a9.93 9.93 0 00-8.46 15.16L2 22l4.98-1.54A9.94 9.94 0 1012.04 2zm5.8 14.08c-.24.68-1.4 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.18 0 .44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.3.32-.13.62.18.3.78 1.28 1.67 2.08 1.15 1.02 2.11 1.34 2.41 1.49.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.22.58.35.08.13.08.75-.16 1.43z"/>
+            </svg>
+            <span>Share on WhatsApp</span>
+          </a>
+
+          <button type="button" id="copyLinkBtn" class="icon-circle-btn" title="Copy invitation link" aria-label="Copy invitation link">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+            </svg>
+          </button>
+
+          <button type="button" id="replayCoverBtn" class="icon-circle-btn" title="Replay opening curtain" aria-label="Replay opening curtain">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 102.13-9.36L1 10"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo gallery viewer" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
+    <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous photo">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Editable Configuration First, Then Interactive Engine -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
