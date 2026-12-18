@@ -319,8 +319,37 @@
   const coverOverlay = $("coverOverlay");
   const openInviteBtn = $("openInviteBtn");
 
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  function resetScrollToTop() {
+    const prevBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    document.documentElement.style.scrollBehavior = prevBehavior;
+  }
+
+  function setCoverLocked(locked) {
+    document.documentElement.classList.toggle("cover-locked", locked);
+    document.body.classList.toggle("cover-locked", locked);
+  }
+
+  coverOverlay.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!coverOverlay.classList.contains("is-hidden-done")) {
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+
   function openCurtains() {
     if (coverOverlay.classList.contains("is-opening")) return;
+    resetScrollToTop();
     coverOverlay.classList.add("is-opening");
 
     const rect = openInviteBtn.getBoundingClientRect();
@@ -333,8 +362,10 @@
     audioToggle.classList.remove("is-hidden");
 
     setTimeout(() => {
-      document.body.classList.remove("cover-locked");
+      resetScrollToTop();
+      setCoverLocked(false);
       coverOverlay.classList.add("is-hidden-done");
+      resetScrollToTop();
       triggerScrollRevealCheck();
     }, 1350);
   }
@@ -344,8 +375,9 @@
   $("replayCoverBtn").addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
     setTimeout(() => {
+      resetScrollToTop();
       coverOverlay.classList.remove("is-hidden-done", "is-opening");
-      document.body.classList.add("cover-locked");
+      setCoverLocked(true);
     }, 350);
   });
 
@@ -696,7 +728,7 @@
 
   if (new URLSearchParams(window.location.search).get("open") === "1") {
     coverOverlay.classList.add("is-opening", "is-hidden-done");
-    document.body.classList.remove("cover-locked");
+    setCoverLocked(false);
     audioToggle.classList.remove("is-hidden");
     document.querySelectorAll(".reveal-up, .reveal-scale").forEach((el) => el.classList.add("is-in"));
     if (window.location.hash) {

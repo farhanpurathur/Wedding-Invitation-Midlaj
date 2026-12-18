@@ -57,8 +57,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html.cover-locked,
 body.cover-locked {
   overflow: hidden;
+  height: 100dvh;
+  overscroll-behavior: none;
 }
 
 .is-hidden,
@@ -192,6 +195,8 @@ body.cover-locked {
   justify-content: center;
   align-items: stretch;
   pointer-events: auto;
+  touch-action: none;
+  overscroll-behavior: none;
   transition: opacity 0.7s ease, visibility 0.7s ease;
 }
 
